@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"io"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"strings"
@@ -122,7 +121,7 @@ func getPostHTML(postPath string) (string, error) {
 	}
 	defer f.Close()
 
-	md, err := ioutil.ReadAll(f)
+	md, err := io.ReadAll(f)
 	if err != nil {
 		return "", err
 	}
